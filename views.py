@@ -29,7 +29,7 @@ def overview(user: dict) -> None:
     c2.metric("Latest item (UTC)", df["time"].iloc[0] if len(df) else "-")
     st.subheader("Latest items")
     st.dataframe(
-        df, use_container_width=True, hide_index=True,
+        df, width="stretch", hide_index=True,
         column_config={"url": st.column_config.LinkColumn("link")},
     )
     st.caption("Full filters, charts and run history arrive in Phase 2.")
@@ -44,7 +44,7 @@ def settings(user: dict) -> None:
         {"username": u, "name": v["name"], "role": v["role"]}
         for u, v in auth.load_users().items()
     ]
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption("Accounts are managed in Streamlit Secrets (see dashboard/README.md).")
 
 
